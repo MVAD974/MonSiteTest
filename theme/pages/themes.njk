@@ -1,0 +1,8 @@
+---
+layout: base.njk
+permalink: /themes/
+titre: "Thèmes"
+---
+{% import "macros.njk" as m %}
+<header class="titre"><h1>Thèmes</h1></header>
+{{ m.entrees(collections.themes, "themes") }}

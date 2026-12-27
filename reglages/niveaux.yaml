@@ -1,0 +1,14 @@
+# Niveaux proposés, dans l'ordre d'affichage.
+# Un cours s'y rattache en écrivant le même nom dans sa ligne « niveau ».
+
+- groupe: "Primaire"
+  niveaux: ["CP", "CE1", "CE2", "CM1", "CM2"]
+
+- groupe: "Collège"
+  niveaux: ["Sixième", "Cinquième", "Quatrième", "Troisième"]
+
+- groupe: "Lycée"
+  niveaux: ["Seconde", "Première", "Terminale"]
+
+- groupe: "Supérieur"
+  niveaux: ["Licence 1", "Licence 2", "Licence 3", "Master"]

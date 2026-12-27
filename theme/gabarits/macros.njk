@@ -1,0 +1,58 @@
+{# Morceaux réutilisés par plusieurs pages #}
+
+{# Liste de liens vers des cours ou des exercices #}
+{% macro fiches(liste, avecType) %}
+<ul class="fiches">
+  {%- for f in liste %}
+  <li>
+    <a href="{{ f.url }}">{{ f.data.titre }}</a>
+    {%- if avecType %} <span class="discret">{{ f.data.type }}, {{ f.data.niveau | liste | join(", ") }}</span>{% endif %}
+    {%- if f.data.brouillon %} <span class="discret">(brouillon)</span>{% endif %}
+    {%- if f.data.resume %}<p>{{ f.data.resume }}</p>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{% endmacro %}
+
+{# Sections contenant chacune des cours puis des exercices #}
+{% macro sections(liste) %}
+{%- for s in liste %}
+<section class="rang">
+  <h2 class="marge chapitre" id="{{ s.slug }}">{{ s.nom }}</h2>
+  <div>
+    {%- if s.cours.length %}<h3 class="sous-titre">Cours</h3>{{ fiches(s.cours) }}{% endif %}
+    {%- if s.exercices.length %}<h3 class="sous-titre">Exercices</h3>{{ fiches(s.exercices) }}{% endif %}
+  </div>
+</section>
+{%- else %}
+<p class="discret">Aucun cours ni exercice pour l’instant.</p>
+{%- endfor %}
+{% endmacro %}
+
+{# Liens vers des niveaux, thèmes ou notions ; sans lien tant qu'ils sont vides #}
+{% macro entrees(liste, dossier) %}
+<ul class="entrees">
+  {%- for e in liste %}
+  <li>{% if e.fiches.length %}<a href="/{{ dossier }}/{{ e.slug }}/">{{ e.nom }}</a>{% else %}<span class="discret">{{ e.nom }}</span>{% endif %}</li>
+  {%- endfor %}
+</ul>
+{% endmacro %}
+
+{# Lien vers le PDF joint, avec aperçu si la page n'a pas de texte #}
+{% macro document(pdf, texte) %}
+{%- if pdf %}
+<p class="document"><a href="/fichiers/{{ pdf | urlencode }}">Télécharger le PDF</a></p>
+{%- if not (texte | trim) %}
+<object class="apercu" data="/fichiers/{{ pdf | urlencode }}" type="application/pdf" aria-label="Aperçu du PDF"></object>
+{%- endif %}
+{%- endif %}
+{% endmacro %}
+
+{% macro sommaire(titres) %}
+{%- if titres.length > 1 %}
+<nav class="rang sommaire" aria-labelledby="sommaire">
+  <h2 class="marge" id="sommaire">Sommaire</h2>
+  <ol>{% for t in titres %}<li><a href="#{{ t.id }}">{{ t.titre | safe }}</a></li>{% endfor %}</ol>
+</nav>
+{%- endif %}
+{% endmacro %}

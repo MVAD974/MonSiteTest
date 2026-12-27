@@ -1,0 +1,17 @@
+{% extends "base.njk" %}
+{% import "macros.njk" as m %}
+{% block principal %}
+<nav class="fil" aria-label="Classement"><ul><li><a href="/projets/">Tous les projets</a></li></ul></nav>
+<article>
+  <header class="titre">
+    {% if periode %}<p class="marge">{{ periode }}</p>{% endif %}
+    <h1>{{ titre }}</h1>
+    {% if resume %}<p class="chapeau">{{ resume }}</p>{% endif %}
+  </header>
+  {% if lien %}<p class="document"><a href="{{ lien }}">Voir le projet en ligne</a></p>{% endif %}
+  <div class="texte">
+{{ content | safe }}
+  </div>
+  {{ m.document(pdf, content) }}
+</article>
+{% endblock %}

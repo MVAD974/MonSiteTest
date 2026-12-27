@@ -1,0 +1,19 @@
+# Réglages généraux du site
+
+nom: "Votre nom"
+accroche: ""                 # une phrase sous votre nom, sur l'accueil
+description: ""              # résumé pour les moteurs de recherche
+
+# Menu du haut : une ligne par entrée. Ajoutez, retirez ou déplacez librement.
+menu:
+  - { titre: "Niveaux", lien: "/niveaux/" }
+  - { titre: "Thèmes", lien: "/themes/" }
+  - { titre: "Notions", lien: "/notions/" }
+  - { titre: "Projets", lien: "/projets/" }
+  - { titre: "CV", lien: "/cv/" }
+
+# Liens du pied de page (adresse e-mail : "mailto:adresse@exemple.fr")
+# Exemple :
+# liens:
+#   - { titre: "Me contacter", lien: "mailto:adresse@exemple.fr" }
+liens: []

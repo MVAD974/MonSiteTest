@@ -1,0 +1,14 @@
+---
+layout: base.njk
+pagination:
+  data: collections.niveaux
+  size: 1
+  alias: groupe
+permalink: "/niveaux/{{ groupe.slug }}/"
+eleventyComputed:
+  titre: "{{ groupe.nom }}"
+---
+{% import "macros.njk" as m %}
+<nav class="fil" aria-label="Classement"><ul><li><a href="/niveaux/">Tous les niveaux</a></li></ul></nav>
+<header class="titre"><h1>{{ groupe.nom }}</h1></header>
+{{ m.sections(groupe.sections) }}

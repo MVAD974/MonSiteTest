@@ -1,0 +1,12 @@
+# Encadrés utilisables dans les textes avec  ::: nom  …  :::
+# « numerote: true » ajoute un numéro automatique (Exercice 1, Exercice 2…).
+
+- { nom: "Définition" }
+- { nom: "Propriété" }
+- { nom: "Théorème" }
+- { nom: "Démonstration" }
+- { nom: "Méthode" }
+- { nom: "Exemple" }
+- { nom: "Remarque" }
+- { nom: "Attention" }
+- { nom: "Exercice", numerote: true }

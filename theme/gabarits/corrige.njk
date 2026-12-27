@@ -1,0 +1,17 @@
+{% extends "base.njk" %}
+{% import "macros.njk" as m %}
+{% set titrePage = "Corrigé : " + exercice.data.titre %}
+{% block principal %}
+<nav class="fil" aria-label="Classement"><ul><li><a href="{{ exercice.url }}">Revenir à l’énoncé</a></li></ul></nav>
+<article>
+  <header class="titre">
+    <p class="marge">Corrigé</p>
+    <h1>{{ exercice.data.titre }}</h1>
+  </header>
+  <div class="texte">
+{{ content | safe }}
+  </div>
+  {{ m.document(pdf, content) }}
+  <p class="action"><a href="{{ exercice.url }}">Revenir à l’énoncé</a></p>
+</article>
+{% endblock %}

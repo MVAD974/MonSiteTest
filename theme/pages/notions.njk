@@ -1,0 +1,15 @@
+---
+layout: base.njk
+permalink: /notions/
+titre: "Notions"
+---
+{% import "macros.njk" as m %}
+<header class="titre"><h1>Notions</h1></header>
+{% for lettre, liste in collections.notions | groupby("lettre") %}
+<section class="rang">
+  <h2 class="marge">{{ lettre }}</h2>
+  {{ m.entrees(liste, "notions") }}
+</section>
+{% else %}
+<p class="discret">Aucune notion pour l’instant.</p>
+{% endfor %}

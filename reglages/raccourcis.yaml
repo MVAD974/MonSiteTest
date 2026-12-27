@@ -1,0 +1,9 @@
+# Raccourcis LaTeX personnels, utilisables dans toutes les formules.
+# Garder les apostrophes simples '…' autour du code LaTeX.
+
+'\N': '\mathbb{N}'
+'\Z': '\mathbb{Z}'
+'\Q': '\mathbb{Q}'
+'\R': '\mathbb{R}'
+'\C': '\mathbb{C}'
+'\vect': '\overrightarrow{#1}'

@@ -1,0 +1,13 @@
+---
+layout: base.njk
+permalink: /niveaux/
+titre: "Niveaux"
+---
+{% import "macros.njk" as m %}
+<header class="titre"><h1>Niveaux</h1></header>
+{% for nomGroupe, liste in collections.niveaux | groupby("groupe") %}
+<section class="rang">
+  <h2 class="marge">{{ nomGroupe }}</h2>
+  {{ m.entrees(liste, "niveaux") }}
+</section>
+{% endfor %}

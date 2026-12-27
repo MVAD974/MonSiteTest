@@ -1,0 +1,35 @@
+{% extends "base.njk" %}
+{% import "macros.njk" as m %}
+{% block principal %}
+<header class="titre accueil">
+  <h1>{{ site.nom }}</h1>
+  {% if site.accroche %}<p class="chapeau">{{ site.accroche }}</p>{% endif %}
+</header>
+{% if content | trim %}<div class="texte">{{ content | safe }}</div>{% endif %}
+
+<form class="chercher" action="/recherche/" role="search">
+  <label for="q">Rechercher un cours ou un exercice</label>
+  <div><input type="search" id="q" name="q" autocomplete="off"><button>Rechercher</button></div>
+</form>
+
+<section class="rang">
+  <h2 class="marge">Par niveau</h2>
+  {{ m.entrees(collections.niveaux, "niveaux") }}
+</section>
+<section class="rang">
+  <h2 class="marge">Par thème</h2>
+  {{ m.entrees(collections.themes, "themes") }}
+</section>
+{% if collections.notions.length %}
+<section class="rang">
+  <h2 class="marge">Par notion</h2>
+  <p><a href="/notions/">Toutes les notions, de A à Z</a></p>
+</section>
+{% endif %}
+{% if collections.catalogue.recents.length %}
+<section class="rang">
+  <h2 class="marge">Derniers ajouts</h2>
+  {{ m.fiches(collections.catalogue.recents, true) }}
+</section>
+{% endif %}
+{% endblock %}

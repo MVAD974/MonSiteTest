@@ -1,0 +1,14 @@
+---
+layout: base.njk
+pagination:
+  data: collections.themes
+  size: 1
+  alias: groupe
+permalink: "/themes/{{ groupe.slug }}/"
+eleventyComputed:
+  titre: "{{ groupe.nom }}"
+---
+{% import "macros.njk" as m %}
+<nav class="fil" aria-label="Classement"><ul><li><a href="/themes/">Tous les thèmes</a></li></ul></nav>
+<header class="titre"><h1>{{ groupe.nom }}</h1></header>
+{{ m.sections(groupe.sections) }}
