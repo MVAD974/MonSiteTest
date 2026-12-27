@@ -1,0 +1,17 @@
+---
+layout: base.njk
+permalink: /projets/
+titre: "Projets"
+---
+<header class="titre"><h1>Projets</h1></header>
+<ul class="parcours">
+  {%- for p in collections.projets %}
+  <li>
+    {% if p.data.periode %}<p class="marge">{{ p.data.periode }}</p>{% endif %}
+    <p class="intitule"><a href="{{ p.url }}">{{ p.data.titre }}</a></p>
+    {% if p.data.resume %}<p>{{ p.data.resume }}</p>{% endif %}
+  </li>
+  {%- else %}
+  <li class="discret">Aucun projet pour l’instant.</li>
+  {%- endfor %}
+</ul>

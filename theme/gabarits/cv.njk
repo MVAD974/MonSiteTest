@@ -1,0 +1,26 @@
+{% extends "base.njk" %}
+{% import "macros.njk" as m %}
+{% block principal %}
+<article class="cv">
+  <header class="titre"><h1>{{ titre }}</h1></header>
+  {% if content | trim %}<div class="texte">{{ content | safe }}</div>{% endif %}
+  {% if pdf %}<p class="document"><a href="/fichiers/{{ pdf | urlencode }}">Télécharger le PDF</a></p>{% endif %}
+  {% for r in rubriques %}
+  <section>
+    <h2>{{ r.titre }}</h2>
+    <ul class="parcours">
+      {%- for e in r.elements %}
+      <li>
+        {% if e.periode %}<p class="marge">{{ e.periode }}</p>{% endif %}
+        <p class="intitule">{{ e.titre | ligne | safe }}</p>
+        {% if e.lieu %}<p class="discret">{{ e.lieu }}</p>{% endif %}
+        {% if e.detail %}<p>{{ e.detail | ligne | safe }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {% else %}
+  <p class="discret">Cette page n’est pas encore remplie.</p>
+  {% endfor %}
+</article>
+{% endblock %}

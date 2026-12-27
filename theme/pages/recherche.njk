@@ -1,0 +1,35 @@
+---
+layout: base.njk
+permalink: /recherche/
+titre: "Rechercher"
+---
+<header class="titre"><h1>Rechercher</h1></header>
+{# Sans JavaScript, la page reste une liste complète de liens. #}
+<form class="chercher" id="recherche" role="search" hidden>
+  <label for="q">Titre, notion ou chapitre</label>
+  <div><input type="search" id="q" name="q" autocomplete="off"></div>
+  <div class="filtres">
+    <label>Type
+      <select name="type"><option value="">Tous</option><option value="cours">Cours</option><option value="exercices">Exercices</option></select>
+    </label>
+    <label>Niveau
+      <select name="niveau"><option value="">Tous</option>
+        {%- for n in collections.niveaux %}{% if n.fiches.length %}<option value="{{ n.slug }}">{{ n.nom }}</option>{% endif %}{% endfor %}</select>
+    </label>
+    <label>Thème
+      <select name="theme"><option value="">Tous</option>
+        {%- for t in collections.themes %}{% if t.fiches.length %}<option value="{{ t.slug }}">{{ t.nom }}</option>{% endif %}{% endfor %}</select>
+    </label>
+  </div>
+</form>
+<p id="bilan" class="discret" role="status">{% if not collections.catalogue.fiches.length %}Aucun cours ni exercice pour l’instant.{% endif %}</p>
+<ul class="fiches" id="resultats">
+  {%- for f in collections.catalogue.fiches %}
+  {%- set d = f.data %}
+  <li data-type="{{ d.type | slug }}" data-niveau="{% for n in d.niveau | liste %}{{ n | slug }} {% endfor %}" data-theme="{% for t in d.theme | liste %}{{ t | slug }} {% endfor %}" data-texte="{{ [d.titre, d.resume, d.chapitre, d.notions | liste | join(' '), d.niveau | liste | join(' '), d.theme | liste | join(' '), d.type] | join(' ') | slug }}">
+    <a href="{{ f.url }}">{{ d.titre }}</a> <span class="discret">{{ d.type }}, {{ d.niveau | liste | join(", ") }}</span>
+    {%- if d.resume %}<p>{{ d.resume }}</p>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>
+<script src="/scripts/recherche.js"></script>

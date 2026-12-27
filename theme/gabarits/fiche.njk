@@ -1,0 +1,48 @@
+{# Base commune aux cours et aux exercices #}
+{% extends "base.njk" %}
+{% import "macros.njk" as m %}
+{% block principal %}
+{%- set voisins = collections.catalogue.voisins(page.url) %}
+<nav class="fil" aria-label="Classement">
+  <ul>
+    {%- for n in niveau | liste %}
+    <li><a href="/niveaux/{{ n | slug }}/{% if chapitre %}#{{ chapitre | slug }}{% endif %}">{{ n }}{% if chapitre %}, {{ chapitre }}{% endif %}</a></li>
+    {%- endfor %}
+    {%- for t in theme | liste %}
+    <li><a href="/themes/{{ t | slug }}/">{{ t }}</a></li>
+    {%- endfor %}
+  </ul>
+</nav>
+<article>
+  <header class="titre">
+    <p class="marge">{% block nature %}{% endblock %}</p>
+    <h1>{{ titre }}</h1>
+    {% if resume %}<p class="chapeau">{{ resume }}</p>{% endif %}
+  </header>
+  {{ m.sommaire(content | sommaire) }}
+  <div class="texte">
+{{ content | safe }}
+  </div>
+  {{ m.document(pdf, content) }}
+  {% block apres %}{% endblock %}
+</article>
+{% set etiquettes = notions | liste %}
+{% if etiquettes.length %}
+<section class="rang suite">
+  <h2 class="marge">Notions</h2>
+  <ul class="entrees">{% for n in etiquettes %}<li><a href="/notions/{{ n | slug }}/">{{ n }}</a></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% if voisins.cours.length %}
+<section class="rang suite">
+  <h2 class="marge">{% block titreCours %}Cours du chapitre{% endblock %}</h2>
+  {{ m.fiches(voisins.cours) }}
+</section>
+{% endif %}
+{% if voisins.exercices.length %}
+<section class="rang suite">
+  <h2 class="marge">{% block titreExercices %}Exercices du chapitre{% endblock %}</h2>
+  {{ m.fiches(voisins.exercices) }}
+</section>
+{% endif %}
+{% endblock %}

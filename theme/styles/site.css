@@ -1,0 +1,176 @@
+/* Apparence du site.
+   Couleurs, polices et largeurs se changent dans ce premier bloc. */
+:root {
+  --papier: #ffffff;
+  --encre: #1c2133;
+  --encre-douce: #5a6178;
+  --lien: #27348b;
+  --marge-trait: #e8899a;   /* la ligne de marge */
+  --reglure: #dfe3f0;       /* filets et bordures */
+  --voile: #f4f6fc;         /* fond discret */
+
+  --police: "Atkinson", system-ui, sans-serif;
+  --police-titre: "STIX", Georgia, serif;
+
+  --marge: 11rem;           /* largeur de la marge de gauche */
+  --espace: 2rem;           /* entre la ligne et le texte */
+  --colonne: 42rem;         /* largeur du texte */
+}
+:root[data-apparence="sombre"] {
+  --papier: #151928; --encre: #e6e9f4; --encre-douce: #a3abc4; --lien: #aebcff;
+  --marge-trait: #a34d60; --reglure: #30374f; --voile: #1d2235;
+  color-scheme: dark;
+}
+:root[data-apparence="clair"] { color-scheme: light; }
+/* Mêmes valeurs que ci-dessus, quand l'appareil est réglé en sombre */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-apparence="clair"]) {
+    --papier: #151928; --encre: #e6e9f4; --encre-douce: #a3abc4; --lien: #aebcff;
+    --marge-trait: #a34d60; --reglure: #30374f; --voile: #1d2235;
+  }
+}
+
+@font-face { font-family: "Atkinson"; src: url("../polices/atkinson.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Atkinson"; src: url("../polices/atkinson-italique.woff2") format("woff2"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "STIX"; src: url("../polices/stix-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--papier); color: var(--encre); font: 1.125rem/1.65 var(--police); overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+[hidden] { display: none !important; }
+a { color: var(--lien); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--lien); outline-offset: 3px; border-radius: 2px; }
+main:focus { outline: none; }
+h1, h2 { font-family: var(--police-titre); font-weight: 500; line-height: 1.2; text-wrap: balance; }
+img { max-width: 100%; height: auto; }
+.discret { color: var(--encre-douce); }
+.evitement { position: absolute; left: -99rem; }
+.evitement:focus { left: 1rem; top: 1rem; z-index: 1; padding: .5rem 1rem; background: var(--papier); }
+
+/* ---------- La feuille et sa marge ---------- */
+.feuille {
+  position: relative;
+  display: flex; flex-direction: column;
+  min-height: 100vh;
+  max-width: calc(var(--marge) + var(--espace) + var(--colonne) + 3rem);
+  margin-inline: auto;
+  padding: 0 1.5rem 0 calc(var(--marge) + var(--espace));
+}
+.feuille::before { content: ""; position: absolute; inset-block: 0; left: var(--marge); border-left: 1px solid var(--marge-trait); }
+main { flex: 1; }
+
+/* Tout ce qui s'écrit dans la marge */
+.marge, .encadre-nom {
+  position: absolute; right: calc(100% + var(--espace) + 1.25rem);
+  width: calc(var(--marge) - 2.25rem);
+  text-align: right;
+  font: 400 1rem/1.4 var(--police); color: var(--encre-douce);
+}
+.titre, .rang, .parcours > li, .encadre { position: relative; }
+
+/* ---------- En-tête et pied ---------- */
+.entete { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 2rem; padding-block: 1.75rem; }
+.entete ul, .pied ul { display: flex; flex-wrap: wrap; gap: 0 1.35rem; padding: 0; list-style: none; }
+.entete a, .pied a, .pied button { display: inline-block; padding-block: .3rem; color: inherit; text-decoration: none; }
+.entete a:hover, .pied a:hover, .pied button:hover { text-decoration: underline; }
+.entete .nom { font: 500 1.25rem/1.45 var(--police-titre); }
+.entete li a { font-size: 1rem; }
+.entete li a[aria-current] { color: var(--lien); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .4em; }
+.pied { margin-top: 5rem; padding-block: 1.5rem; font-size: 1rem; color: var(--encre-douce); }
+.pied button { padding-inline: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+
+/* ---------- Titres de page ---------- */
+.titre { margin: 2.5rem 0; }
+.titre h1 { font-size: clamp(2rem, 1.5rem + 2vw, 2.9rem); }
+.titre .marge { top: clamp(.65rem, .4rem + .8vw, 1.25rem); }
+.accueil { margin-top: 4rem; }
+.accueil h1 { font-size: clamp(2.5rem, 1.6rem + 4vw, 4rem); line-height: 1.05; }
+.chapeau { margin-top: .75rem; font-size: 1.25rem; line-height: 1.5; color: var(--encre-douce); }
+.fil { margin-top: 1rem; font-size: 1rem; }
+.fil ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; padding: 0; list-style: none; }
+
+/* ---------- Listes ---------- */
+.rang { margin-top: 2.5rem; min-height: 1.65em; }
+.rang > .marge { top: .15rem; }
+.chapitre { font-weight: 600; color: var(--encre); }
+.sous-titre { font: 400 1rem/1.65 var(--police); color: var(--encre-douce); }
+.fiches + .sous-titre { margin-top: 1.25rem; }
+.fiches, .parcours { padding: 0; list-style: none; }
+.fiches li { padding-block: .3rem; }
+.rang > .fiches > li:first-child { padding-top: 0; }
+.fiches li p { font-size: 1rem; line-height: 1.5; color: var(--encre-douce); }
+.entrees { display: flex; flex-wrap: wrap; gap: .4rem 1.75rem; padding: 0; list-style: none; }
+.sommaire { margin-bottom: 3rem; }
+.sommaire ol { padding-left: 1.25em; }
+.suite:first-of-type { margin-top: 4rem; }
+.parcours > li + li { margin-top: 1.5rem; }
+.parcours > li > .marge { top: .15rem; }
+.intitule { font-weight: 600; }
+.cv h2 { margin: 3rem 0 1.25rem; font-size: 1.6rem; }
+
+/* ---------- Texte des cours ---------- */
+.texte > * + *, .encadre-texte > * + * { margin-top: 1.1rem; }
+.texte > h2 { margin-top: 3.25rem; font-size: 1.75rem; }
+.texte > h3 { margin-top: 2.25rem; font-size: 1.2rem; font-weight: 650; line-height: 1.35; }
+.texte > :first-child { margin-top: 0; }
+.texte li + li { margin-top: .4rem; }
+.texte ul, .texte ol { padding-left: 1.5em; }
+.texte blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 1px solid var(--reglure); color: var(--encre-douce); }
+.texte code { font-size: .9em; }
+.texte pre { padding: 1rem 1.25rem; overflow-x: auto; background: var(--voile); line-height: 1.5; }
+.texte hr { border: 0; border-top: 1px solid var(--reglure); }
+.defile { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { padding: .45rem .9rem; border: 1px solid var(--reglure); text-align: left; }
+th { font-weight: 600; background: var(--voile); }
+
+.encadre { padding: 1rem 1.25rem; background: var(--voile); }
+.texte > .encadre { margin-block: 1.75rem; }
+.encadre-nom { top: 1.15rem; color: var(--encre); font-weight: 600; }
+.encadre-titre { font-weight: 600; }
+/* Ces encadrés-là restent sur le papier, sans fond */
+.encadre-demonstration, .encadre-exemple, .encadre-remarque, .encadre-exercice { padding: 0; background: none; }
+.encadre-demonstration > .encadre-nom, .encadre-exemple > .encadre-nom, .encadre-remarque > .encadre-nom, .encadre-exercice > .encadre-nom { top: .15rem; }
+.texte > .encadre-exercice + .encadre-exercice { margin-top: 3rem; }
+
+.katex { font-size: 1.12em; }
+.katex-display { margin: 0; padding-block: .35rem; overflow: auto hidden; }
+
+.document, .action { margin-top: 2rem; }
+.apercu { display: block; width: 100%; height: 85vh; margin-top: 1rem; border: 1px solid var(--reglure); }
+
+/* ---------- Formulaires ---------- */
+.chercher { margin-block: 2.5rem 1.5rem; }
+.chercher label { font-size: 1rem; color: var(--encre-douce); }
+.chercher > div { display: flex; gap: .5rem; margin-top: .35rem; }
+.chercher input, .chercher select, .chercher button { min-height: 2.9rem; padding: .4rem .8rem; border: 1px solid var(--encre-douce); border-radius: 3px; background: var(--papier); color: var(--encre); font: inherit; }
+.chercher input { flex: 1; min-width: 0; }
+.chercher button { border-color: var(--lien); background: var(--lien); color: var(--papier); cursor: pointer; }
+.chercher .filtres { flex-wrap: wrap; gap: .75rem 1rem; margin-top: 1rem; }
+.filtres label { flex: 1 1 10rem; }
+.filtres select { display: block; width: 100%; margin-top: .2rem; }
+
+/* ---------- Petits écrans : la marge se replie, la ligne reste ---------- */
+@media (max-width: 52rem) {
+  :root { --marge: 1rem; --espace: 1.1rem; }
+  body { font-size: 1.0625rem; }
+  .feuille { padding-right: 1.1rem; }
+  .marge, .encadre-nom { position: static; width: auto; margin-bottom: .35rem; text-align: left; }
+  .entete { padding-block: 1.1rem; }
+  .entete ul { gap: 0 1.1rem; }
+  .entete a { padding-block: .45rem; }
+  .accueil { margin-top: 2rem; }
+}
+
+/* ---------- Impression ---------- */
+@media print {
+  :root, :root:not([data-apparence="clair"]) { --papier: #fff; --encre: #000; --encre-douce: #444; --lien: #000; --voile: #fff; --reglure: #bbb; --marge: 8rem; --espace: 1.25rem; }
+  body { font-size: 11pt; }
+  .entete nav, .pied, .fil, .suite, .action, .document, .apercu, .sommaire, .chercher, .evitement { display: none; }
+  .feuille { max-width: none; padding-right: 0; }
+  .encadre, .parcours > li { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

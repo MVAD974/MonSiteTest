@@ -1,0 +1,4 @@
+{% extends "fiche.njk" %}
+{% block nature %}Exercices{% endblock %}
+{% block apres %}{% if corrige %}<p class="action"><a href="{{ corrige.url }}">Voir le corrigé</a></p>{% endif %}{% endblock %}
+{% block titreExercices %}Autres exercices du chapitre{% endblock %}
