@@ -1,48 +1,56 @@
 # Mode d'emploi
 
-**Le principe : un fichier = une page.** Vous ajoutez, modifiez ou supprimez un fichier ; menus, classements, recherche et liens se mettent à jour seuls.
+**Le principe : un fichier = une page.** Vous ajoutez, modifiez ou supprimez un fichier ; classements, recherche et liens se mettent à jour seuls, en une ou deux minutes.
 
-| Dossier | Contenu | Y toucher ? |
+| Dossier | Ce qu'il contient | Quand y toucher |
 |---|---|---|
-| `contenu/` | vos cours, exercices, corrigés, projets, CV, PDF | oui, au quotidien |
-| `reglages/` | nom du site, menu, niveaux, thèmes, encadrés | de temps en temps |
-| `modeles/` | fichiers à recopier pour créer une page | non, à copier |
-| `theme/` | apparence et fonctionnement | seulement pour changer le style |
+| `contenu/` | cours, exercices, corrigés, projets, CV, PDF | au quotidien |
+| `reglages/` | nom, menu, niveaux, thèmes, encadrés | de temps en temps |
+| `modeles/` | fichiers à recopier | jamais, seulement copier |
+| `theme/` | apparence et fonctionnement | voir [DEVELOPPEMENT.md](DEVELOPPEMENT.md) |
 
-## 1. Mise en ligne (une seule fois)
+## 1. Ajouter, modifier, retirer
 
-1. Le dépôt doit être **public** (ou votre compte GitHub payant) : *Settings → General → Change visibility*.
-2. *Settings → Pages → Source* : choisir **GitHub Actions**.
-3. Le site doit se trouver sur la branche `main`. S'il y était avant l'étape 2 : *Actions → Publier le site → Run workflow*.
+Sur github.com : ouvrir le modèle et copier son texte, aller dans le dossier voulu, *Add file → Create new file*, coller, remplir, *Commit changes*.
 
-L'adresse du site s'affiche dans *Settings → Pages*. Ensuite, chaque modification de `main` republie le site en une ou deux minutes.
-
-**Premiers réglages :** votre nom, votre accroche et vos liens, dans `reglages/site.yaml`.
-
-## 2. Ajouter une page
-
-Sur github.com : ouvrir le dossier, *Add file → Create new file*, coller le modèle, remplir, *Commit changes*.
-
-| Pour ajouter | Copier | Dans |
+| Pour ajouter | Modèle | Dossier |
 |---|---|---|
 | un cours | `modeles/cours.md` | `contenu/cours/` |
 | un exercice ou une fiche | `modeles/exercice.md` | `contenu/exercices/` |
 | un corrigé | `modeles/corrige.md` | `contenu/corriges/` |
 | un projet | `modeles/projet.md` | `contenu/projets/` |
-| une page libre | `modeles/page.md` | `contenu/pages/` |
+| une page libre | `modeles/page.md` | `contenu/pages/`, puis l'ajouter au menu (partie 4) |
 | le CV | `modeles/cv.md` | remplace `contenu/cv.md` |
-| un PDF ou une image | (rien) | `contenu/fichiers/` |
+| un PDF, une image | aucun | `contenu/fichiers/` (*Add file → Upload files*) |
 
-- Le nom du fichier devient l'adresse : `derivation.md` → `/cours/derivation/`. Il doit se terminer par `.md`.
-- **Le corrigé porte exactement le même nom que l'exercice.** Le lien entre les deux est automatique.
-- Un cours et des exercices sont reliés s'ils ont le même `niveau` et le même `chapitre`.
-- Les `notions` sont libres : une nouvelle notion crée sa page.
-- Une page libre n'apparaît dans le menu que si vous l'y ajoutez (partie 4).
-- Le texte de l'accueil s'écrit dans `contenu/accueil.md`, sous la seconde ligne `---`.
+- **Nom du fichier** : il finit par `.md` et devient l'adresse. `derivation.md` → `/cours/derivation/`. Le renommer change l'adresse.
+- **Corrigé** : il porte exactement le même nom que l'exercice. Le lien est automatique.
+- **Cours et exercices** : ils sont reliés s'ils ont le même `niveau` et le même `chapitre`.
+- **Accueil** : son texte s'écrit dans `contenu/accueil.md`, sous la seconde ligne `---`.
+- **Retirer** : supprimer le fichier et son corrigé. Pour seulement masquer : `brouillon: true`.
 
-**Modifier** : éditer le fichier. **Retirer** : supprimer le fichier (et son corrigé), ou écrire `brouillon: true` pour le masquer. Sur un dépôt public, un brouillon ou un corrigé reste toutefois lisible sur GitHub.
+Le dépôt est public : brouillons, corrigés et anciennes versions restent lisibles sur GitHub.
 
-## 3. Écrire
+## 2. Les lignes en haut d'un fichier
+
+| Ligne | Rôle | Pour |
+|---|---|---|
+| `titre` | obligatoire ; éviter d'y mettre une formule | tout sauf corrigé |
+| `niveau` | obligatoire ; un nom de `reglages/niveaux.yaml`, ou plusieurs : `["Première", "Terminale"]` | cours, exercice |
+| `theme` | obligatoire ; un nom de `reglages/themes.yaml`, ou plusieurs | cours, exercice |
+| `chapitre` | nom libre, identique d'un fichier à l'autre | cours, exercice |
+| `notions` | liste libre ; une nouvelle notion crée sa page. « dérivée » et « dérivées » en font deux | cours, exercice |
+| `ordre` | position dans les listes : 1, 2, 3… | cours, exercice, projet |
+| `resume` | une phrase affichée dans les listes | tout sauf corrigé |
+| `date` | `2027-01-31` ; fait apparaître la page dans « Derniers ajouts » | cours, exercice |
+| `periode` | texte libre : `"2024 – 2026"` | projet |
+| `lien` | adresse web du projet | projet |
+| `pdf` | nom d'un fichier de `contenu/fichiers/` ; affiché en entier si la page n'a pas de texte | tout |
+| `brouillon` | `true` pour ne pas publier | tout |
+
+Mettre les textes entre guillemets, et toujours une espace après les deux-points.
+
+## 3. Écrire le texte
 
 | Résultat | À écrire |
 |---|---|
@@ -52,9 +60,7 @@ Sur github.com : ouvrir le dossier, *Add file → Create new file*, coller le mo
 | Formule dans le texte | `$x^2$` (sans espace contre les `$`) |
 | Formule centrée | `$$` avant et après, chacun sur sa ligne |
 | Lien | `[texte](/cours/derivation/)` |
-| Image | `![description de l'image](/fichiers/figure.png)` |
-
-La description des images sert aux personnes malvoyantes : ne pas l'oublier. Éviter les formules dans la ligne `titre`.
+| Image | `![description pour les malvoyants](/fichiers/figure.png)` |
 
 **Encadrés** : `definition`, `propriete`, `theoreme`, `demonstration`, `methode`, `exemple`, `remarque`, `attention`, `exercice` (numéroté automatiquement).
 
@@ -64,40 +70,28 @@ Texte, formules, listes…
 :::
 ```
 
-**PDF** : déposer le fichier dans `contenu/fichiers/` et écrire `pdf: mon-fichier.pdf` en haut de la page. Si la page n'a pas de texte, le PDF s'y affiche directement.
-
 ## 4. Régler le site
 
 | Pour changer | Fichier |
 |---|---|
 | nom, accroche, menu, liens du pied de page | `reglages/site.yaml` |
-| niveaux et leur ordre | `reglages/niveaux.yaml` |
-| thèmes et leur ordre | `reglages/themes.yaml` |
+| niveaux, thèmes et leur ordre | `reglages/niveaux.yaml`, `reglages/themes.yaml` |
 | types d'encadrés | `reglages/encadres.yaml` |
 | raccourcis LaTeX (`\R`, `\vect`…) | `reglages/raccourcis.yaml` |
-| couleurs, polices, largeurs | premier bloc de `theme/styles/site.css` |
+| couleurs et largeurs | premier bloc de `theme/styles/site.css` |
 
-Un niveau ou un thème sans contenu s'affiche en gris, sans lien. Si vous en renommez un, corrigez aussi les pages qui l'utilisent : le site vous en donnera la liste.
+Un niveau ou un thème sans contenu s'affiche en gris. Si vous en renommez un, le site vous indiquera les fichiers à corriger.
 
 ## 5. En cas de problème
 
-**La modification n'apparaît pas.** Onglet *Actions* : une croix rouge signale une erreur. Cliquer dessus, puis sur « publier » : le message **« À CORRIGER AVANT PUBLICATION »** nomme le fichier et la ligne à revoir. Le message « Having trouble reading front matter » désigne une erreur de saisie dans l'en-tête du fichier indiqué. En attendant, l'ancienne version du site reste en ligne.
+**Une erreur ne peut pas casser le site** : la publication s'arrête et l'ancienne version reste en ligne.
 
-**Causes fréquentes**
-- Guillemets oubliés autour d'un texte contenant `:` → `titre: "Suites : introduction"`.
-- Espace manquant après les deux-points → `ordre: 1`, pas `ordre:1`.
-- Formule affichée en rouge → erreur de LaTeX.
-- Encadré qui ne s'affiche pas → nom mal écrit, ou `:::` final oublié.
+1. Onglet *Actions* : toucher la ligne marquée d'une croix rouge.
+2. Lire **« À corriger avant publication »** en bas de la page : chaque ligne nomme le fichier et la correction à faire.
+3. Corriger le fichier, *Commit changes* : la publication repart seule.
 
-**Annuler une modification** : l'historique complet est conservé dans l'onglet *Commits*.
+Sont vérifiés : lignes de l'en-tête, niveaux, thèmes, dates, PDF, encadrés, formules, liens internes, corrigés.
 
-## 6. Voir le site sur son ordinateur (facultatif)
-
-Installer [Node.js](https://nodejs.org) (version 22 ou plus), puis dans le dossier du site :
-
-```
-npm install     # la première fois
-npm start       # puis ouvrir http://localhost:8080 (brouillons compris)
-```
-
-Le site n'a besoin d'aucune mise à jour régulière : les versions des outils sont figées.
+- **Coche verte, mais rien ne change à l'écran** : recharger la page.
+- **Croix rouge sans explication** : *Re-run jobs*, c'est souvent une panne passagère de GitHub.
+- **Revenir en arrière** : ouvrir le fichier, *History*, choisir une ancienne version et recopier son texte.

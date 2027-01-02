@@ -1,13 +1,21 @@
 // Assemblage du site. Pour l'entretien courant, il n'y a rien à modifier ici :
-// voir MODE-D-EMPLOI.md.
+// voir MODE-D-EMPLOI.md. Pour faire évoluer le site : DEVELOPPEMENT.md.
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { load as lireYaml } from "js-yaml";
+import { annoncer, controlerPages, controlerSources, estBrouillon } from "./theme/controles.js";
 import { creerMarkdown } from "./theme/markdown.js";
-import { estBrouillon, organiser, slug, trier, versListe } from "./theme/catalogue.js";
+import { organiser, slug, trier, versListe } from "./theme/catalogue.js";
 
 export default function (config) {
   config.addDataExtension("yaml", (texte) => lireYaml(texte));
   config.addPlugin(HtmlBasePlugin);
+
+  // Contrôles : avant (fichiers bien remplis), puis après (formules et liens des pages).
+  // Une erreur bloque la publication ; avec « npm start », elle est seulement affichée.
+  config.on("eleventy.before", ({ runMode }) => annoncer(controlerSources(), runMode));
+  config.on("eleventy.after", ({ runMode, results, directories }) =>
+    annoncer(controlerPages(results, directories.output, process.env.PREFIXE), runMode),
+  );
 
   // Fichiers recopiés tels quels
   config.addPassthroughCopy({
@@ -27,7 +35,7 @@ export default function (config) {
 
   // Les brouillons sont visibles avec « npm start », jamais publiés.
   config.addPreprocessor("brouillons", "md", (donnees) => {
-    if (process.env.ELEVENTY_RUN_MODE === "build" && estBrouillon(donnees)) return false;
+    if (process.env.ELEVENTY_RUN_MODE === "build" && estBrouillon(donnees.page.inputPath)) return false;
   });
 
   // Adresse des pages, déduite du dossier et du nom de fichier
@@ -52,8 +60,6 @@ export default function (config) {
   config.addFilter("slug", slug);
   config.addFilter("liste", versListe);
   config.addFilter("ligne", (texte) => markdown.renderInline(String(texte ?? "")));
-  config.addFilter("dateFr", (d) => new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" }).format(d));
-  config.addFilter("dateIso", (d) => d.toISOString().slice(0, 10));
   config.addFilter("actif", (lien, url) => (url || "").startsWith(lien));
   config.addFilter("sommaire", (html) =>
     [...(html || "").matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(([, id, titre]) => ({ id, titre })),

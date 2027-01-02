@@ -1,13 +1,10 @@
 // Transforme le texte des cours (Markdown + LaTeX) en HTML.
-import { readFileSync } from "node:fs";
-import { load as lireYaml } from "js-yaml";
 import MarkdownIt from "markdown-it";
 import ancres from "markdown-it-anchor";
 import conteneur from "markdown-it-container";
 import { katex } from "@mdit/plugin-katex";
 import { slug } from "./catalogue.js";
-
-const reglage = (nom) => lireYaml(readFileSync(new URL(`../reglages/${nom}.yaml`, import.meta.url), "utf8"));
+import { lireReglage } from "./controles.js";
 
 export function creerMarkdown() {
   const md = new MarkdownIt({ html: true, linkify: true, typographer: true, quotes: ["«\u00a0", "\u00a0»", "“", "”"] });
@@ -16,13 +13,13 @@ export function creerMarkdown() {
   md.use(katex, {
     delimiters: "all",
     output: "htmlAndMathml", // MathML : formules lisibles par les lecteurs d'écran
-    macros: reglage("raccourcis") ?? {},
+    macros: lireReglage("raccourcis") ?? {},
     throwOnError: false,
     logger: () => "ignore",
   });
 
   // Encadrés :  ::: definition Titre facultatif
-  const encadres = new Map((reglage("encadres") ?? []).map((e) => [slug(e.nom), e]));
+  const encadres = new Map((lireReglage("encadres") ?? []).map((e) => [slug(e.nom), e]));
   const lire = (info) => {
     const [, type, titre] = info.trim().match(/^(\S+)\s*(.*)$/) ?? [];
     return { cle: slug(type), titre };

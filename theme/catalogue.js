@@ -1,6 +1,5 @@
-// Vérifie les fiches (niveau, thème, PDF…) et construit les classements du site.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { basename, join } from "node:path";
+// Construit les classements du site : par niveau, par thème, par notion, par chapitre.
+// Les fiches arrivent ici déjà vérifiées (voir controles.js).
 
 export const versListe = (v) =>
   (Array.isArray(v) ? v : v == null || v === "" ? [] : [v]).map((x) => String(x).trim()).filter(Boolean);
@@ -14,16 +13,6 @@ export const slug = (texte) =>
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-
-// Un corrigé suit le sort de son exercice : si l'énoncé est un brouillon, il l'est aussi.
-export function estBrouillon(donnees) {
-  if (donnees.brouillon === true) return true;
-  if (!donnees.page.inputPath.startsWith("./contenu/corriges/")) return false;
-  const enonce = readdirSync("contenu/exercices", { recursive: true }).find(
-    (f) => f.endsWith(".md") && slug(basename(f, ".md")) === slug(donnees.page.fileSlug),
-  );
-  return Boolean(enonce) && /^brouillon:\s*true/m.test(readFileSync(join("contenu/exercices", enonce), "utf8"));
-}
 
 const alphabetique = (a, b) => a.localeCompare(b, "fr", { numeric: true });
 const rang = (fiche) => (Number.isFinite(fiche.data.ordre) ? fiche.data.ordre : 1e9);
@@ -70,9 +59,9 @@ export function organiser(api) {
   }
 
   const parNom = new Map(exercices.map((e) => [slug(e.fileSlug), e]));
-  verifier({ api, fiches, corriges, parNom, niveaux, themes });
   for (const c of corriges) {
     const exercice = parNom.get(slug(c.fileSlug));
+    if (!exercice) continue;
     c.data.exercice = exercice;
     exercice.data.corrige = c;
   }
@@ -123,35 +112,4 @@ export function organiser(api) {
       });
     },
   };
-}
-
-// Refuse de publier une fiche mal remplie, avec un message qui dit quoi corriger.
-function verifier({ api, fiches, corriges, parNom, niveaux, themes }) {
-  const erreurs = [];
-  const signaler = (f, message) => erreurs.push(`  • ${f.inputPath.replace("./", "")} : ${message}`);
-  const nomsNiveaux = niveaux.flatMap((g) => g.niveaux);
-
-  const controler = (f, champ, permis, fichier) => {
-    const valeurs = versListe(f.data[champ]);
-    if (!valeurs.length) signaler(f, `la ligne « ${champ} » est vide ou absente.`);
-    for (const v of valeurs) {
-      if (!permis.some((p) => slug(p) === slug(v)))
-        signaler(f, `${champ} « ${v} » inconnu. Choix possibles : ${permis.join(", ")} (liste dans reglages/${fichier}).`);
-    }
-  };
-  for (const f of fiches) {
-    if (!f.data.titre) signaler(f, "la ligne « titre » est vide ou absente.");
-    controler(f, "niveau", nomsNiveaux, "niveaux.yaml");
-    controler(f, "theme", themes, "themes.yaml");
-    for (const n of versListe(f.data.notions)) if (!slug(n)) signaler(f, `notion « ${n} » : il faut au moins une lettre ou un chiffre.`);
-  }
-  for (const c of corriges) {
-    if (!parNom.has(slug(c.fileSlug)))
-      signaler(c, `aucun exercice publié ne porte ce nom. Attendu : contenu/exercices/${c.fileSlug}.md`);
-  }
-  for (const f of api.getAll()) {
-    if (f.data.pdf && !existsSync(`contenu/fichiers/${f.data.pdf}`))
-      signaler(f, `le PDF « ${f.data.pdf} » est introuvable dans contenu/fichiers/.`);
-  }
-  if (erreurs.length) throw new Error(`\n\nÀ CORRIGER AVANT PUBLICATION\n${[...new Set(erreurs)].join("\n")}\n`);
 }
